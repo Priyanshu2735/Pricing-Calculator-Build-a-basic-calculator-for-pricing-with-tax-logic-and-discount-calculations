@@ -1,0 +1,37 @@
+def pricing_calculator():
+    print("------ Pricing Calculator ------")
+    
+    # Get user inputs
+    base_price = float(input("Enter the base price (₹): "))
+    tax_rate = float(input("Enter tax rate (%): "))
+    discount_type = input("Discount type - percentage(p) or fixed amount(f): ").lower()
+    
+    # Apply discount
+    if discount_type == "p":
+        discount_rate = float(input("Enter discount percentage (%): "))
+        discount_amount = (discount_rate / 100) * base_price
+    elif discount_type == "f":
+        discount_amount = float(input("Enter discount amount (₹): "))
+    else:
+        print("Invalid discount type! No discount applied.")
+        discount_amount = 0
+
+    # Calculate price after discount
+    price_after_discount = base_price - discount_amount
+    if price_after_discount < 0:
+        price_after_discount = 0  # Avoid negative prices
+
+    # Calculate tax
+    tax_amount = (tax_rate / 100) * price_after_discount
+    final_price = price_after_discount + tax_amount
+
+    # Display results
+    print("\n------ Price Breakdown ------")
+    print(f"Base Price: ₹{base_price:.2f}")
+    print(f"Discount: -₹{discount_amount:.2f}")
+    print(f"Price After Discount: ₹{price_after_discount:.2f}")
+    print(f"Tax: +₹{tax_amount:.2f}")
+    print(f"✅ Final Price: ₹{final_price:.2f}")
+
+# Run the calculator
+pricing_calculator()
